@@ -7,7 +7,7 @@
 #include <limits>
 #include <cstdlib>
 #include <iomanip>
-
+#include <unordered_set>
 using namespace std;
 
 struct cord
@@ -53,7 +53,7 @@ bool VFloat(const string &palavra)
     {
         for (int i = 0; i < palavra.size(); i++)
         {
-            if (::isdigit(palavra[i]) || palavra[i] == '.')
+            if (isdigit(palavra[i]) || palavra[i] == '.')
             {
                 if (palavra[i] == '.')
                 {
@@ -77,6 +77,34 @@ bool VFloat(const string &palavra)
     return ret;
 }
 
+bool EReservada(const string& palavra) {
+    static const unordered_set<string> palavrasReservadas = 
+	{
+        "absolute", "and", "array", "asm", "begin", "boolean", "byte", "case",
+        "char", "class", "const", "constructor", "destructor", "div", "do", "double",
+        "downto", "else", "end", "except", "exports", "false", "file", "finally",
+        "for", "function", "goto", "if", "implementation", "in", "inherited", "inline",
+        "integer", "interface", "is", "label", "library", "longint", "mod", "nil",
+        "not", "object", "of", "or", "out", "packed", "private", "procedure",
+        "program", "property", "protected", "public", "published", "raise", "read",
+        "readln", "real", "record", "repeat", "set", "shl", "shortint", "shr",
+        "string", "then", "threadvar", "to", "true", "try", "type", "unit",
+        "until", "uses", "var", "virtual", "while", "with", "word", "write",
+        "writeln", "xor"
+    };
+
+	if (palavrasReservadas.find(palavra) == palavrasReservadas.end())
+	{
+		return false;
+	}
+	else
+	{
+		return true;
+	}
+}
+
+
+
 string Classe(string palavra)
 {
     string ret = "ERRO";
@@ -95,15 +123,7 @@ string Classe(string palavra)
         ret = "PONTUACAO";
     }
 
-    else if (palavra == "and" || palavra == "array" || palavra == "begin" || palavra == "case" ||
-             palavra == "const" || palavra == "div" || palavra == "do" || palavra == "downto" ||
-             palavra == "else" || palavra == "end" || palavra == "file" || palavra == "for" ||
-             palavra == "function" || palavra == "goto" || palavra == "if" || palavra == "in" ||
-             palavra == "label" || palavra == "mod" || palavra == "nil" || palavra == "not" ||
-             palavra == "of" || palavra == "or" || palavra == "packed" || palavra == "procedure" ||
-             palavra == "program" || palavra == "record" || palavra == "repeat" || palavra == "set" ||
-             palavra == "then" || palavra == "to" || palavra == "type" || palavra == "until" ||
-             palavra == "var" || palavra == "while" || palavra == "with" || palavra == "xor")
+    else if (EReservada(palavra))
     {
         ret = "RESERVADA";
     }
